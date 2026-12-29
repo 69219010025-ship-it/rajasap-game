@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สนุกคิด พิชิตคำราชาศัพท์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ไอคอนมงกุฎ ใช้ซ้ำหลายจุด -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="crown" viewBox="0 0 64 48">
+      <path d="M4 38 L9 11 L22 25 L32 5 L42 25 L55 11 L60 38 Z" fill="currentColor"/>
+      <rect x="5" y="40" width="54" height="6" rx="1.5" fill="currentColor"/>
+      <circle cx="9" cy="9" r="3.5" fill="currentColor"/>
+      <circle cx="32" cy="4" r="3.5" fill="currentColor"/>
+      <circle cx="55" cy="9" r="3.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <main class="app">
+
+    <!-- หน้า 1: กรอกชื่อ -->
+    <section id="screen-start" class="screen active">
+      <div class="hero">
+        <svg class="hero-crown" viewBox="0 0 64 48" aria-hidden="true"><use href="#crown"/></svg>
+        <h1 class="title">สนุกคิด<br>พิชิตคำราชาศัพท์</h1>
+        <div class="orn" aria-hidden="true"><i></i></div>
+        <p class="lead">ตอบให้ถูก 10 ข้อ แล้วดูว่าคุณจะได้ตำแหน่งอะไร</p>
+        <ul class="chips">
+          <li>10 ข้อต่อรอบ</li>
+          <li>สลับคำถามทุกรอบ</li>
+          <li>มีเฉลยทุกข้อ</li>
+        </ul>
+      </div>
+      <form id="start-form" class="panel framed" autocomplete="off" novalidate>
+        <label for="player-name">ชื่อผู้เล่น</label>
+        <input id="player-name" type="text" maxlength="30" placeholder="พิมพ์ชื่อของคุณ">
+        <p id="name-error" class="error" role="alert" hidden>กรุณากรอกชื่อก่อนเริ่มเล่น</p>
+        <button type="submit" class="btn primary">เริ่มเล่น</button>
+      </form>
+    </section>
+
+    <!-- หน้า 2: เล่นเกม -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <span class="hud-user">
+          <svg class="mini-crown" viewBox="0 0 64 48" aria-hidden="true"><use href="#crown"/></svg>
+          <span id="hud-name"></span>
+        </span>
+        <span id="hud-streak" class="streak" hidden></span>
+        <span id="hud-badge" class="hud-score">★ <span id="hud-score">0</span> คะแนน</span>
+      </header>
+
+      <div id="pips" class="pips" aria-hidden="true"></div>
+      <p id="hud-progress" class="sr-only"></p>
+
+      <div class="panel question framed">
+        <div class="medal" aria-hidden="true"><small>ข้อ</small><strong id="q-no">1</strong></div>
+        <p class="tags">
+          <span id="q-category" class="tag"></span>
+          <span id="q-level" class="tag alt"></span>
+        </p>
+        <h2 id="q-text"></h2>
+        <div id="choices" class="choices"></div>
+        <div id="feedback" class="feedback" hidden>
+          <span id="fb-icon" class="fb-icon" aria-hidden="true"></span>
+          <div>
+            <strong id="feedback-title"></strong>
+            <p id="feedback-text"></p>
+          </div>
+        </div>
+        <button id="btn-next" type="button" class="btn primary" hidden>ข้อต่อไป</button>
+      </div>
+    </section>
+
+    <!-- หน้า 3: สรุปผล -->
+    <section id="screen-result" class="screen">
+      <div class="certificate framed">
+        <div id="res-seal" class="seal" aria-hidden="true"></div>
+        <p class="cert-small">ผลการเล่นของ</p>
+        <h2 id="res-name" class="cert-name"></h2>
+        <div class="orn" aria-hidden="true"><i></i></div>
+        <p class="cert-small">ได้รับตำแหน่ง</p>
+        <p id="res-rank" class="cert-rank"></p>
+        <p id="res-msg" class="cert-msg"></p>
+        <p id="res-score" class="cert-score"></p>
+      </div>
+
+      <dl class="stats">
+        <div><dt>ตอบถูก</dt><dd id="res-correct"></dd></div>
+        <div><dt>ตอบผิด</dt><dd id="res-wrong"></dd></div>
+        <div><dt>ความแม่นยำ</dt><dd id="res-percent"></dd></div>
+        <div><dt>ถูกติดกันสูงสุด</dt><dd id="res-streak"></dd></div>
+        <div><dt>เวลาที่ใช้</dt><dd id="res-time"></dd></div>
+        <div><dt>คะแนนสูงสุดในเครื่องนี้</dt><dd id="res-best"></dd></div>
+      </dl>
+
+      <div class="panel">
+        <h3>ทบทวนข้อที่ตอบผิด</h3>
+        <ul id="res-review" class="review"></ul>
+      </div>
+
+      <div class="actions">
+        <button id="btn-again" type="button" class="btn primary">เล่นอีกครั้ง</button>
+        <button id="btn-rename" type="button" class="btn">เปลี่ยนชื่อ</button>
+        <button id="btn-print" type="button" class="btn">พิมพ์ผล</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
